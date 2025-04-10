@@ -512,7 +512,7 @@ https://code.highcharts.com/highcharts.js
                   более 30 игроков.
                 </div>
                 <style>
-                  .team-desc{
+                  .team-desc {
                     font-size: 16px;
                     line-height: 1.6;
                     font-weight: lighter;
@@ -520,7 +520,9 @@ https://code.highcharts.com/highcharts.js
                   }
                 </style>
 
-                <h3 class="mlh" style="margin-top:25px"><span>Team statistics</span></h3>
+                <h3 class="mlh" style="margin-top: 25px">
+                  <span>Team statistics</span>
+                </h3>
 
                 <div class="grphilter clearfix">
                   <div>
@@ -545,8 +547,6 @@ https://code.highcharts.com/highcharts.js
                   </div>
                 </div>
                 <div id="spider_chart_team" class="spider_chart_team"></div>
-
-                
 
                 <!-- <div class="table-responsive">
                     <table class="mtable stattable">
@@ -698,28 +698,40 @@ https://code.highcharts.com/highcharts.js
               "template/game-home/match-list-future.html" %} {% include
               "template/pager.html" %} {% include
               "template/game-home/match-list-past.html" %} {% include
-              "template/pager.html" %}
+              "template/pager.html" %} {% include
+              "template/news/newslist-block.html" %}
 
-              {% include "template/news/newslist-block.html" %}
+              <!-- TEXT BLOCK -->
 
-               <!-- TEXT BLOCK -->
+              <!-- <h2 class="mlh mlhSM" style="margin-top:25px"><span>О команде</span></h2> -->
 
-               <!-- <h2 class="mlh mlhSM" style="margin-top:25px"><span>О команде</span></h2> -->
-
-               <div class="team-desc" style="font-size: 14px; background: #363b40; padding: 15px;">
-                <h2 class="mlhSM" style="margin-top:5px;font-size: 18px; ">О команде</h2>
-                 Tundra Esports — британская киберспортивная команда по Dota 2,
-                 добившаяся значительных успехов на международной арене. За свою
-                 историю, начиная с 2021 года, команда провела около 450 матчей,
-                 одержав примерно 260 побед. Пиком карьеры Tundra Esports стала
-                 победа на The International 2022, самом престижном турнире по
-                 Dota 2, принеся команде внушительный денежный приз в размере
-                 около 8,5 миллионов долларов. Команда неоднократно занимала
-                 призовые места на крупных турнирах, демонстрируя стабильно
-                 высокий уровень игры и входя в число лучших команд мира. За
-                 время существования в команде играло более 30 игроков.
-               </div>
-              
+              <div
+                class="team-desc"
+                style="font-size: 14px; background: #363b40; padding: 15px"
+              >
+                <h2
+                  class="mlhSM"
+                  style="
+                    margin-top: 5px;
+                    font-size: 14px;
+                    color: #fff;
+                    font-weight: lighter;
+                    text-transform: uppercase;
+                  "
+                >
+                  О команде
+                </h2>
+                Tundra Esports — британская киберспортивная команда по Dota 2,
+                добившаяся значительных успехов на международной арене. За свою
+                историю, начиная с 2021 года, команда провела около 450 матчей,
+                одержав примерно 260 побед. Пиком карьеры Tundra Esports стала
+                победа на The International 2022, самом престижном турнире по
+                Dota 2, принеся команде внушительный денежный приз в размере
+                около 8,5 миллионов долларов. Команда неоднократно занимала
+                призовые места на крупных турнирах, демонстрируя стабильно
+                высокий уровень игры и входя в число лучших команд мира. За
+                время существования в команде играло более 30 игроков.
+              </div>
             </div>
             <div class="col-sm-5">
               <div class="panel panel-default">
@@ -925,12 +937,10 @@ https://code.highcharts.com/highcharts.js
                 </div>
               </div>
               {% include "template/pager.html" %}
-
-              
             </div>
           </div>
         </section>
-      
+
         {#
         <div class="bn">
           <img src="../img/ad.jpg" alt="" />
