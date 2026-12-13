@@ -9,403 +9,306 @@ Gaming'] %} {% set flag = ['1', '2', '3', '4', '5', '6'] %} {% set rate =
 
 <!DOCTYPE html>
 <html>
-  {% include "template/head.html" %}
-  <body class="">
-    <div class="container mainwrap pad120">
-      <div class="otstup">
-        {% include "template/header.html" %}
-        <section class="t-top">
-          <div
-            class="heroBg"
-            style="
+{% include "template/head.html" %}
+
+<body class="">
+  <div class="container mainwrap pad120">
+    <div class="otstup">
+      {% include "template/header.html" %}
+      <section class="t-top">
+        <div class="heroBg" style="
               background-image: url(http://ggscore.com/media/tournament/pic-20160831-478x178-7586446600.jpeg);
-            "
-          ></div>
-          <h1>Dota 2 турнир WESG</h1>
-          {# {% include "template/match-page/stage-block.html" %} #} {% include
-          "template/stages.html" %}
+            "></div>
+        <h1>Dota 2 турнир WESG</h1>
+        {# {% include "template/match-page/stage-block.html" %} #} {% include
+        "template/stages.html" %}
 
-          <div class="thd">
-            <div class="ggrid share-it aborder draw meet">
-              {#{% for i in 1..1 %}
-              <div class="gdiv">
-                <h3 class="mlh"><span>Group {{i}}</span></h3>
-                <div class="gtable">
-                  <table class="table-striped table table-hover">
-                    <thead>
-                      <tr>
-                        <th colspan="3"></th>
-                        <th>
-                          <span
-                            data-placement="bottom"
-                            class="odtip"
-                            title=""
-                            data-original-title="Игр"
-                            >И</span
-                          >
-                        </th>
-                        <th>
-                          <span
-                            data-placement="bottom"
-                            class="odtip"
-                            title=""
-                            data-original-title="Выиграно"
-                            >В</span
-                          >
-                        </th>
-                        <th>
-                          <span
-                            data-placement="bottom"
-                            class="odtip"
-                            title=""
-                            data-original-title="Hичьих"
-                            >H</span
-                          >
-                        </th>
-                        <th>
-                          <span
-                            data-placement="bottom"
-                            class="odtip"
-                            title=""
-                            data-original-title="Проиграно"
-                            >П</span
-                          >
-                        </th>
-                        <th>
-                          <span
-                            data-placement="bottom"
-                            class="odtip"
-                            title=""
-                            data-original-title="Очков"
-                            >О</span
-                          >
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {% for i in 1..6 %}
-                      <tr>
-                        <td>{{i}}</td>
-                        <td width="15">
-                          <img
-                            width="15"
-                            src="http://ggscore.com/media/flag/{{random(flag)}}.png"
-                          />
-                        </td>
-                        <td>
-                          <a
-                            class=""
-                            title="{{random(team)}}"
-                            href="/dota-2/team/tot"
-                            >{{random(team)}}</a
-                          >
-                        </td>
-                        <td class="tpo">{{random(flag)}}</td>
-                        <td class="tpo">{{random(flag)}}</td>
-                        <td class="tpo">{{random(flag)}}</td>
-                        <td class="tpo">{{random(flag)}}</td>
-                        <td class="tpo">{{random(flag)}}</td>
-                      </tr>
-                      {% endfor %}
-                    </tbody>
-                  </table>
-                </div>
-                <div class="shr-sm">
-                  <a
-                    href="javascript:;"
-                    onclick="Share.vkontakte();"
-                    class="shr"
-                    ><i class="gti-share"></i> Поделиться</a
-                  >
-                </div>
-                <!--
-                    <div class="shr-sm">
-                      <a href="javascript:;" onclick="Share.vkontakte();" class="shr"><i class="gti-vk"></i><span class="share-vk"></span></a>
-                      <a href="javascript:;" onclick="Share.facebook();" class="shr"><i class="gti-fb"></i><span class="share-fb"></span></a>
-                      <a href="javascript:;" onclick="Share.twitter();" class="shr"><i class="gti-tw"></i><span class="share-tw"></span></a>
-                      <a href="javascript:;" onclick="Share.google();" class="shr"><i class="gti-gg"></i><span class="share-gg"></span></a>
-                    </div>
-                    -->
+        <div class="thd">
+          <div class="ggrid share-it aborder draw meet">
+            {% for i in 1..1 %}
+            <div class="gdiv">
+              <h3 class="mlh"><span>Group {{ i }}</span></h3>
+              <div class="gtable">
+                <table class="table-striped table table-hover">
+                  <thead>
+                    <tr>
+                      <th colspan="3"></th>
+                      <th>
+                        <span data-placement="bottom" class="odtip" title="" data-original-title="Игр">И</span>
+                      </th>
+                      <th>
+                        <span data-placement="bottom" class="odtip" title="" data-original-title="Выиграно">В</span>
+                      </th>
+                      <th>
+                        <span data-placement="bottom" class="odtip" title="" data-original-title="Hичьих">H</span>
+                      </th>
+                      <th>
+                        <span data-placement="bottom" class="odtip" title="" data-original-title="Проиграно">П</span>
+                      </th>
+                      <th>
+                        <span data-placement="bottom" class="odtip" title="" data-original-title="Очков">О</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {# ===== БЛОК 1: ОСНОВНОЙ ЭТАП (6 КОМАНД) ===== #}
+                    {% for row_index in 1..6 %}
+                    <tr>
+                      <td>{{ row_index }}</td>
+                      <td width="15">
+                        <!-- <img
+              width="15"
+              src="http://ggscore.com/media/flag/{{ random(flag) }}.png"
+            /> -->
+                      </td>
+                      <td>
+                        <a class="" title="{{ random(team) }}" href="/dota-2/team/tot">{{ random(team) }}</a>
+                      </td>
+                      <td class="tpo">{{ random(flag) }}</td>
+                      <td class="tpo">{{ random(flag) }}</td>
+                      <td class="tpo">{{ random(flag) }}</td>
+                      <td class="tpo">{{ random(flag) }}</td>
+                      <td class="tpo">{{ random(flag) }}</td>
+                    </tr>
+                    {% endfor %}
+
+                    {# ===== ЗАГОЛОВОК РАУНДА ===== #}
+                    <tr class="round-header">
+                      <td colspan="8">Название раунда</td>
+                    </tr>
+
+                    {# ===== БЛОК 2: СЛЕДУЮЩИЙ РАУНД (3 КОМАНДЫ) ===== #}
+                    {# Нумерация начинается заново с 1 #}
+                    {% for row_index in 1..3 %}
+                    <tr>
+                      <td>{{ row_index }}</td>
+                      <td width="15">
+                        <!-- <img
+              width="15"
+              src="http://ggscore.com/media/flag/{{ random(flag) }}.png"
+            /> -->
+                      </td>
+                      <td>
+                        <a class="" title="{{ random(team) }}" href="/dota-2/team/tot">{{ random(team) }}</a>
+                      </td>
+                      <td class="tpo">{{ random(flag) }}</td>
+                      <td class="tpo">{{ random(flag) }}</td>
+                      <td class="tpo">{{ random(flag) }}</td>
+                      <td class="tpo">{{ random(flag) }}</td>
+                      <td class="tpo">{{ random(flag) }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
               </div>
-              {% endfor %} #}
-
-              <ul class="news-soc">
-                <li>
-                  <a
-                    href="javascript:;"
-                    onclick="Share.vkontakte();"
-                    class="hi-1 hi-1a"
-                    ><i class="gti-vk"></i><span class="share-vk"></span
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    href="javascript:;"
-                    onclick="Share.facebook();"
-                    class="hi-1 hi-1a"
-                    ><i class="gti-fb"></i><span class="share-fb"></span
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    href="javascript:;"
-                    onclick="Share.twitter();"
-                    class="hi-1 hi-1a"
-                    ><i class="gti-tw"></i><span class="share-tw"></span
-                  ></a>
-                </li>
-                <li>
-                  <a
-                    href="javascript:;"
-                    onclick="Share.google();"
-                    class="hi-1 hi-1a"
-                    ><i class="gti-gg"></i><span class="share-gg"></span
-                  ></a>
-                </li>
-              </ul>
+              <div class="shr-sm">
+                <a href="javascript:;" onclick="Share.vkontakte();" class="shr"><i class="gti-share"></i> Поделиться</a>
+              </div>
             </div>
+            {% endfor %}
+          </div>
 
 
-            <style>
-              .ggrid .gdiv .gtable table a.teamNameIco {
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 8px;
-              }
-              .ggrid .gdiv .gtable table a.teamNameIco picture {
-                  width: 15px;
-              }
-              .team-logo {
-                  margin-left: 5px;
-                  width: 15px;
-              }
-              .match-score {
-                  float: right;
-              }
+          <style>
+            .round-header td {
+              font-size: 11px;
+              text-align: center;
+              text-transform: uppercase;
+              background-color: transparent;
+              background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAChJREFUeNpi+P//PwMQy0JpMMYQAGFGsAwqkGVAUyUL086Abi5AgAEANCs/VAxOWCIAAAAASUVORK5CYII=);
+            }
+
+            .round-header:hover td {
+              background-color: transparent !important;
+            }
           </style>
 
-            <div class="ggrid share-it aborder draw meet r1">
-              <div class="gdiv">
-                <h3 class="mlh"><span>Table</span></h3>
-                <div class="gtable">
-                  <table class="table-striped table table-hover">
-                    <thead>
-                      <tr>
-                        <th colspan="2"></th>
-                        <th>
-                          <span
-                            data-placement="bottom"
-                            class="tip"
-                            title=""
-                            data-original-title="Игр"
-                            >И</span
-                          >
-                        </th>
-                        <th>
-                          <span
-                            data-placement="bottom"
-                            class="tip"
-                            title=""
-                            data-original-title="Выиграно"
-                            >В</span
-                          >
-                        </th>
-                        <th>
-                          <span
-                            data-placement="bottom"
-                            class="tip"
-                            title=""
-                            data-original-title="Проиграно"
-                            >П</span
-                          >
-                        </th>
-                        <th>
-                          <span
-                            data-placement="bottom"
-                            class="tip"
-                            title=""
-                            data-original-title="Разница по картам (победы минус поражения)"
-                            >Раз</span
-                          >
-                        </th>
-                        <th>
-                          <span
-                            data-placement="bottom"
-                            class="tip"
-                            title=""
-                            data-original-title="Коэффициент Бухгольца"
-                            >Б</span
-                          >
-                        </th>
-                        <th class="tpo">Р 1</th>
-                        <th class="tpo">Р 2</th>
-                        <th class="tpo">Р 3</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {% for i in 1..5 %}
-                        <tr>
-                          <td class="text-center" style="width:25px">{{i}}.</td>
-                          <td>
-                            <a href="/ru/dota-2/team/ehome" class="teamNameIco">
-                              <picture>
-                                <source
-                                  srcset="
+
+
+          <style>
+            .ggrid .gdiv .gtable table a.teamNameIco {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+            }
+
+            .ggrid .gdiv .gtable table a.teamNameIco picture {
+              width: 15px;
+            }
+
+            .team-logo {
+              margin-left: 5px;
+              width: 15px;
+            }
+
+            .match-score {
+              float: right;
+            }
+          </style>
+
+          <div class="ggrid share-it aborder draw meet r1">
+            <div class="gdiv">
+              <h3 class="mlh"><span>Table</span></h3>
+              <div class="gtable">
+                <table class="table-striped table table-hover">
+                  <thead>
+                    <tr>
+                      <th colspan="2"></th>
+                      <th>
+                        <span data-placement="bottom" class="tip" title="" data-original-title="Игр">И</span>
+                      </th>
+                      <th>
+                        <span data-placement="bottom" class="tip" title="" data-original-title="Выиграно">В</span>
+                      </th>
+                      <th>
+                        <span data-placement="bottom" class="tip" title="" data-original-title="Проиграно">П</span>
+                      </th>
+                      <th>
+                        <span data-placement="bottom" class="tip" title=""
+                          data-original-title="Разница по картам (победы минус поражения)">Раз</span>
+                      </th>
+                      <th>
+                        <span data-placement="bottom" class="tip" title=""
+                          data-original-title="Коэффициент Бухгольца">Б</span>
+                      </th>
+                      <th class="tpo">Р 1</th>
+                      <th class="tpo">Р 2</th>
+                      <th class="tpo">Р 3</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for i in 1..5 %}
+                    <tr>
+                      <td class="text-center" style="width:25px">{{i}}.</td>
+                      <td>
+                        <a href="/ru/dota-2/team/ehome" class="teamNameIco">
+                          <picture>
+                            <source srcset="
                                   https://ggscore-next.esnadm.com/media/logo/_30/t29.webp,
                                   https://ggscore-next.esnadm.com/media/logo/_30/t29.webp 2x
-                                  "
-                                  type="image/webp"
-                                />
-                                <source
-                                  srcset="
+                                  " type="image/webp" />
+                            <source srcset="
                                   https://ggscore-next.esnadm.com/media/logo/_30/t29.png,
                                   https://ggscore-next.esnadm.com/media/logo/_30/t29.png 2x
-                                  "
-                                />
-                                <img
-                                  loading="lazy"
-                                  style="max-width: 15px; max-height: 15px"
-                                  src="https://ggscore-next.esnadm.com/media/logo/_30/t29.png"
-                                />
-                              </picture>
-                              <span>EHOME</span>
-                            </a>
-                          </td>
-                          <td class="tpo">2</td>
-                          <td class="tpo">2</td>
-                          <td class="tpo">0</td>
-                          <td class="text-center">
-                            <span class="green tpo">+2</span>
-                          </td>
-                          <td class="text-center">
-                            <span class="red tpo">-1</span>
-                          </td>
-                          <td class="text-center">
-                            <a
-                              href="/ru/dota-2/test-325/group-stage/ehome-vs-gladiators-523420"
-                              class="teamNameIco"
-                            >
-                              <span class="team-logo">
-                                <picture>
-                                  <source
-                                    srcset="
+                                  " />
+                            <img loading="lazy" style="max-width: 15px; max-height: 15px"
+                              src="https://ggscore-next.esnadm.com/media/logo/_30/t29.png" />
+                          </picture>
+                          <span>EHOME</span>
+                        </a>
+                      </td>
+                      <td class="tpo">2</td>
+                      <td class="tpo">2</td>
+                      <td class="tpo">0</td>
+                      <td class="text-center">
+                        <span class="green tpo">+2</span>
+                      </td>
+                      <td class="text-center">
+                        <span class="red tpo">-1</span>
+                      </td>
+                      <td class="text-center">
+                        <a href="/ru/dota-2/test-325/group-stage/ehome-vs-gladiators-523420" class="teamNameIco">
+                          <span class="team-logo">
+                            <picture>
+                              <source srcset="
                                     https://ggscore-next.esnadm.com/media/logo/_30/t89541.webp,
                                     https://ggscore-next.esnadm.com/media/logo/_60/t89541.webp 2x
-                                    "
-                                    type="image/webp"
-                                  />
-                                  <source
-                                    srcset="
+                                    " type="image/webp" />
+                              <source srcset="
                                     https://ggscore-next.esnadm.com/media/logo/_30/t89541.png,
                                     https://ggscore-next.esnadm.com/media/logo/_60/t89541.png 2x
-                                    "
-                                  />
-                                  <img
-                                    src="https://ggscore-next.esnadm.com/media/logo/_30/t89541.png"
-                                    loading="lazy"
-                                    style="max-width: 15px; max-height: 15px"
-                                    alt="89541"
-                                  />
-                                </picture>
-                              </span>
-                              <span class="match-score">1 : 0</span>
-                            </a>
-                          </td>
-                          <td class="text-center">
-                            <a
-                              href="/ru/dota-2/test-325/group-stage/betboom-vs-ehome-523423"
-                              class="teamNameIco"
-                            >
-                              <span class="team-logo">
-                                <picture>
-                                  <source
-                                    srcset="
+                                    " />
+                              <img src="https://ggscore-next.esnadm.com/media/logo/_30/t89541.png" loading="lazy"
+                                style="max-width: 15px; max-height: 15px" alt="89541" />
+                            </picture>
+                          </span>
+                          <span class="match-score">1 : 0</span>
+                        </a>
+                      </td>
+                      <td class="text-center">
+                        <a href="/ru/dota-2/test-325/group-stage/betboom-vs-ehome-523423" class="teamNameIco">
+                          <span class="team-logo">
+                            <picture>
+                              <source srcset="
                                     https://ggscore-next.esnadm.com/media/logo/_30/t90638.webp,
                                     https://ggscore-next.esnadm.com/media/logo/_60/t90638.webp 2x
-                                    "
-                                    type="image/webp"
-                                  />
-                                  <source
-                                    srcset="
+                                    " type="image/webp" />
+                              <source srcset="
                                     https://ggscore-next.esnadm.com/media/logo/_30/t90638.png,
                                     https://ggscore-next.esnadm.com/media/logo/_60/t90638.png 2x
-                                    "
-                                  />
-                                  <img
-                                    src="https://ggscore-next.esnadm.com/media/logo/_30/t90638.png"
-                                    loading="lazy"
-                                    style="max-width: 15px; max-height: 15px"
-                                    alt="90638"
-                                  />
-                                </picture>
-                              </span>
-                              <span class="match-score">1 : 0</span>
-                            </a>
-                          </td>
-                          <td class="text-center">-</td>
-                        </tr>
-                      {% endfor %}
-                    </tbody>
-                  </table>
-                </div>
+                                    " />
+                              <img src="https://ggscore-next.esnadm.com/media/logo/_30/t90638.png" loading="lazy"
+                                style="max-width: 15px; max-height: 15px" alt="90638" />
+                            </picture>
+                          </span>
+                          <span class="match-score">1 : 0</span>
+                        </a>
+                      </td>
+                      <td class="text-center">-</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="m-sec m-odd">
-          <div class="row">
-            <div class="col-md-8">
-              <div class="t-m-block">
-                <h3 class="mlh" style="margin-bottom: -14px">
-                  <span>Матчи</span>
-                </h3>
+      <section class="m-sec m-odd">
+        <div class="row">
+          <div class="col-md-8">
+            <div class="t-m-block">
+              <h3 class="mlh" style="margin-bottom: -14px">
+                <span>Матчи</span>
+              </h3>
 
-                {% include "template/match-list/match-list2.html" %} {% include
-                "template/match-list/match-list-future.html" %} {% include
-                "template/match-list/match-list-past.html" %} {% include
-                "template/pager.html" %}
-              </div>
-            </div>
-            <div class="col-md-4">
-              {% include "template/tours/tour-block.html" %} {% include
-              "template/liveblock.html" %}
-
-              <h4 class="mlh"><span>Новости турнира</span></h4>
-              {% include "template/news/newslist-block-mini.html" %} {% include
+              {% include "template/match-list/match-list2.html" %} {% include
+              "template/match-list/match-list-future.html" %} {% include
+              "template/match-list/match-list-past.html" %} {% include
               "template/pager.html" %}
             </div>
           </div>
-        </section>
+          <div class="col-md-4">
+            {% include "template/tours/tour-block.html" %} {% include
+            "template/liveblock.html" %}
 
-        <section class="grid">
-          {% include "template/players/blockzames-grid.html" %}
-        </section>
-
-        {#
-        <section id="m-zames" class="m-sec m-even m-zames">
-          {% include "template/blockzames.html" %}
-        </section>
-        #} {#
-        <section id="m-news" class="m-sec m-even">
-          <div class="row">
-            <div class="col-md-7">
-              {% include "template/match-page/section-news.html" %}
-            </div>
-            <div class="col-md-5">
-              {% include "template/match-page/section-soc.html" %}
-            </div>
+            <h4 class="mlh"><span>Новости турнира</span></h4>
+            {% include "template/news/newslist-block-mini.html" %} {% include
+            "template/pager.html" %}
           </div>
-        </section>
-        #} {#
-        <div class="bn">
-          <img src="../img/ad.jpg" alt="" />
         </div>
-        #} {% include "template/breadcrumbs.html" %} {% include
-        "template/footer.html" %}
+      </section>
+
+      <section class="grid">
+        {% include "template/players/blockzames-grid.html" %}
+      </section>
+
+      {#
+      <section id="m-zames" class="m-sec m-even m-zames">
+        {% include "template/blockzames.html" %}
+      </section>
+      #} {#
+      <section id="m-news" class="m-sec m-even">
+        <div class="row">
+          <div class="col-md-7">
+            {% include "template/match-page/section-news.html" %}
+          </div>
+          <div class="col-md-5">
+            {% include "template/match-page/section-soc.html" %}
+          </div>
+        </div>
+      </section>
+      #} {#
+      <div class="bn">
+        <img src="../img/ad.jpg" alt="" />
       </div>
+      #} {% include "template/breadcrumbs.html" %} {% include
+      "template/footer.html" %}
     </div>
-    {% include "template/branding.html" %} {% include "template/bar.html" %} {%
-    include "template/modal.html" %} {% include "template/scripts.html" %}
-  </body>
+  </div>
+  {% include "template/branding.html" %} {% include "template/bar.html" %} {%
+  include "template/modal.html" %} {% include "template/scripts.html" %}
+</body>
+
 </html>
